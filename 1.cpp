@@ -1,4 +1,4 @@
-#include <iostream>
+Ôªø#include <iostream>
 #include <opencv2/opencv.hpp>
 #include <opencv2/highgui/highgui.hpp>
 
@@ -8,8 +8,8 @@ using namespace cv;
 class StickerFilterClass {
 public:
     enum StickerFilter {
-        SET1,  // √ﬂ∞°µ» ºº∆Æ1
-        SET2   // √ﬂ∞°µ» ºº∆Æ2
+        SET1,  // Ï∂îÍ∞ÄÎêú ÏÑ∏Ìä∏1
+        SET2   // Ï∂îÍ∞ÄÎêú ÏÑ∏Ìä∏2
     };
 };
 StickerFilterClass::StickerFilter currentFilter = StickerFilterClass::SET1;
@@ -34,7 +34,7 @@ int main() {
     eye_classifier.load("E:/opencv/sources/data/haarcascades/haarcascade_eye.xml");
 
     if (!capture.isOpened()) {
-        cerr << "ƒ´∏ﬁ∂Û∏¶ ø≠ ºˆ æ¯Ω¿¥œ¥Ÿ." << endl;
+        cerr << "Ïπ¥Î©îÎùºÎ•º Ïó¥ Ïàò ÏóÜÏäµÎãàÎã§." << endl;
         return -1;
     }
 
@@ -57,7 +57,7 @@ int main() {
         capture >> frame;
 
         if (frame.empty()) {
-            cerr << "«¡∑π¿”¿Ã ∫ÒæÓ ¿÷Ω¿¥œ¥Ÿ." << endl;
+            cerr << "ÌîÑÎ†àÏûÑÏù¥ ÎπÑÏñ¥ ÏûàÏäµÎãàÎã§." << endl;
             continue;
         }
 
@@ -131,13 +131,13 @@ void applyStickerFilter(Mat& frame, const Mat& set1_leftEyeSticker, const Mat& s
         switch (currentFilter) {
         case StickerFilterClass::SET1: {
             vector<Rect> eyes;
-            eye_classifier.detectMultiScale(frame(faces[i]), eyes, 1.1, 5, 0 | CV_HAAR_SCALE_IMAGE, Size(30, 30));
+            eye_classifier.detectMultiScale(frame(faces[i]), eyes, 1.1, 5, 0 | CASCADE_SCALE_IMAGE, Size(30, 30));
             float scaleFactor = 2;
             for (int i = 0; i < faces.size(); i++) {
                 vector<Rect> eyes;
-                eye_classifier.detectMultiScale(frame(faces[i]), eyes, 1.1, 5, 0 | CV_HAAR_SCALE_IMAGE, Size(30, 30));
+                eye_classifier.detectMultiScale(frame(faces[i]), eyes, 1.1, 5, 0 | CASCADE_SCALE_IMAGE, Size(30, 30));
 
-                // SET1¿« øﬁ¬  ¥´
+                // SET1Ïùò ÏôºÏ™Ω Îàà
                 for (size_t j = 0; j < eyes.size(); j++) {
                     Point eyeCenter(faces[i].x + eyes[j].x + eyes[j].width / 2, faces[i].y + eyes[j].y + eyes[j].height / 2);
                     Rect eyeROI = Rect(faces[i].x + eyes[j].x, faces[i].y + eyes[j].y, eyes[j].width, eyes[j].height);
@@ -156,7 +156,7 @@ void applyStickerFilter(Mat& frame, const Mat& set1_leftEyeSticker, const Mat& s
                     }
                 }
 
-                // SET1¿« ø¿∏•¬  ¥´
+                // SET1Ïùò Ïò§Î•∏Ï™Ω Îàà
                 for (size_t j = 0; j < eyes.size(); j++) {
                     Point eyeCenter(faces[i].x + eyes[j].x + eyes[j].width / 2, faces[i].y + eyes[j].y + eyes[j].height / 2);
                     Rect eyeROI = Rect(faces[i].x + eyes[j].x, faces[i].y + eyes[j].y, eyes[j].width, eyes[j].height);
@@ -175,7 +175,7 @@ void applyStickerFilter(Mat& frame, const Mat& set1_leftEyeSticker, const Mat& s
                     }
                 }
 
-                // SET1¿« ƒ⁄
+                // SET1Ïùò ÏΩî
                 for (size_t j = 0; j < eyes.size(); j++) {
                     Mat noseROI = frame(Rect(faces[i].x + faces[i].width / 4, faces[i].y + faces[i].height / 2, faces[i].width / 2, faces[i].height / 4));
 
@@ -193,14 +193,14 @@ void applyStickerFilter(Mat& frame, const Mat& set1_leftEyeSticker, const Mat& s
             }
             break;
         }
-        case StickerFilterClass::SET2: {  // SET2ø° ¥Î«— Ω∫∆ºƒø √≥∏Æ
-            // SET2ø° ¥Î«— Ω∫∆ºƒø √≥∏Æ∏¶ √ﬂ∞°
+        case StickerFilterClass::SET2: {  // SET2Ïóê ÎåÄÌïú Ïä§Ìã∞Ïª§ Ï≤òÎ¶¨
+            // SET2Ïóê ÎåÄÌïú Ïä§Ìã∞Ïª§ Ï≤òÎ¶¨Î•º Ï∂îÍ∞Ä
             float scaleFactor = 2;
             for (int i = 0; i < faces.size(); i++) {
                 vector<Rect> eyes;
-                eye_classifier.detectMultiScale(frame(faces[i]), eyes, 1.1, 5, 0 | CV_HAAR_SCALE_IMAGE, Size(30, 30));
+                eye_classifier.detectMultiScale(frame(faces[i]), eyes, 1.1, 5, 0 | CASCADE_SCALE_IMAGE, Size(30, 30));
 
-                // SET2¿« øﬁ¬  ¥´
+                // SET2Ïùò ÏôºÏ™Ω Îàà
                 for (size_t j = 0; j < eyes.size(); j++) {
                     Point eyeCenter(faces[i].x + eyes[j].x + eyes[j].width / 2, faces[i].y + eyes[j].y + eyes[j].height / 2);
                     Rect eyeROI = Rect(faces[i].x + eyes[j].x, faces[i].y + eyes[j].y, eyes[j].width, eyes[j].height);
@@ -219,7 +219,7 @@ void applyStickerFilter(Mat& frame, const Mat& set1_leftEyeSticker, const Mat& s
                     }
                 }
 
-                // SET2¿« ø¿∏•¬  ¥´
+                // SET2Ïùò Ïò§Î•∏Ï™Ω Îàà
                 for (size_t j = 0; j < eyes.size(); j++) {
                     Point eyeCenter(faces[i].x + eyes[j].x + eyes[j].width / 2, faces[i].y + eyes[j].y + eyes[j].height / 2);
                     Rect eyeROI = Rect(faces[i].x + eyes[j].x, faces[i].y + eyes[j].y, eyes[j].width, eyes[j].height);
@@ -238,7 +238,7 @@ void applyStickerFilter(Mat& frame, const Mat& set1_leftEyeSticker, const Mat& s
                     }
                 }
 
-                // SET2¿« ƒ⁄
+                // SET2Ïùò ÏΩî
                 for (size_t j = 0; j < eyes.size(); j++) {
                     Mat noseROI = frame(Rect(faces[i].x + faces[i].width / 4, faces[i].y + faces[i].height / 2, faces[i].width / 2, faces[i].height / 4));
 
